@@ -45,7 +45,7 @@
             rows.setAttribute("aria-label", {
                 identities: translate("Automatically saved identities"),
                 roles: translate("Received Vereinsflieger roles"),
-                warnings: translate("Group synchronization warnings"),
+                warnings: translate("Group mapping warnings"),
                 pauses: translate("Active login pauses"),
             }[kind]);
             const navigation = document.createElement("div");
@@ -68,7 +68,9 @@
                 if (items.length === 0) {
                     const empty = document.createElement("p");
                     empty.className = "vf-empty";
-                    empty.textContent = translate("No entries found.");
+                    empty.textContent = kind === "warnings"
+                        ? translate(filter.value.trim() ? "No warnings match this account search." : "No warnings recorded.")
+                        : translate("No entries found.");
                     rows.append(empty);
                 }
                 const labels = {

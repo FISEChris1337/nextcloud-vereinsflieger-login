@@ -95,7 +95,9 @@ declare(strict_types=1);
             <div class="vf-row-labels"><span><?php p($l->t('Vereinsflieger role')); ?></span><span><?php p($l->t('Nextcloud group')); ?></span><span></span></div>
             <div id="vf-role-map"></div>
             <?php if ($_['missingGroups'] !== []) { ?><p class="vf-mapping-warning" role="alert"><?php p($l->t('Missing target groups: %s. Fix or remove these mappings. Login remains possible; all memberships are preserved when an affected sync is skipped.', [implode(', ', $_['missingGroups'])])); ?></p><?php } ?>
-            <div id="vf-sync-warnings" data-vf-list="warnings"></div>
+            <h4 id="vf-sync-warnings-heading"><?php p($l->t('Group mapping warnings')); ?></h4>
+            <p class="vf-hint"><?php p($l->t('Accounts whose last group synchronization was skipped because a mapped Nextcloud group was missing. Sign-in remains possible. Search by account ID.')); ?></p>
+            <div id="vf-sync-warnings" data-vf-list="warnings" aria-labelledby="vf-sync-warnings-heading"></div>
             <?php if ($_['settings']['knownRoles'] === []) { ?><p class="vf-empty"><?php p($l->t('No roles received yet. Log in with a linked account while group synchronization is disabled. Received roles then become available.')); ?></p><?php } ?>
             <p class="vf-hint"><?php p($l->t('The admin group is excluded. Existing local memberships are preserved; only memberships added by this app can be removed. Changes apply at the next VF login.')); ?></p>
             <p class="vf-hint"><?php p($l->t('Roles are saved per club after successful login. Mappings use only these exact names. A saved role grants no membership unless it is returned again at that user’s login.')); ?></p>

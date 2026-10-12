@@ -199,7 +199,11 @@ OC.L10N.register(
     "All role names received for this club, each shown once. New roles are added after successful sign-ins and become available for group mapping.": "Alle für diesen Verein empfangenen Rollennamen, jeweils nur einmal. Neue Rollen werden nach erfolgreichen Anmeldungen ergänzt und stehen für die Gruppenzuordnung bereit.",
     "Disabled by server settings": "Durch Servereinstellungen deaktiviert",
     "Cookie lifetime: %s d · %s h · %s min · %s s": "Cookie-Laufzeit: %s T · %s Std · %s Min · %s Sek",
-    "Documentation": "Dokumentation"
+    "Documentation": "Dokumentation",
+    "Group mapping warnings": "Warnungen zur Gruppenzuordnung",
+    "Accounts whose last group synchronization was skipped because a mapped Nextcloud group was missing. Sign-in remains possible. Search by account ID.": "Konten, deren letzte Gruppensynchronisation wegen einer fehlenden zugeordneten Nextcloud-Gruppe übersprungen wurde. Die Anmeldung bleibt möglich. Suche nach Konto-ID.",
+    "No warnings recorded.": "Keine Warnungen vorhanden.",
+    "No warnings match this account search.": "Keine Warnungen für diese Kontosuche gefunden."
 },
     "nplurals=2; plural=(n != 1);"
 );

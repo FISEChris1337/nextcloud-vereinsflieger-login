@@ -199,7 +199,11 @@ OC.L10N.register(
     "All role names received for this club, each shown once. New roles are added after successful sign-ins and become available for group mapping.": "All role names received for this club, each shown once. New roles are added after successful sign-ins and become available for group mapping.",
     "Disabled by server settings": "Disabled by server settings",
     "Cookie lifetime: %s d · %s h · %s min · %s s": "Cookie lifetime: %s d · %s h · %s min · %s s",
-    "Documentation": "Documentation"
+    "Documentation": "Documentation",
+    "Group mapping warnings": "Group mapping warnings",
+    "Accounts whose last group synchronization was skipped because a mapped Nextcloud group was missing. Sign-in remains possible. Search by account ID.": "Accounts whose last group synchronization was skipped because a mapped Nextcloud group was missing. Sign-in remains possible. Search by account ID.",
+    "No warnings recorded.": "No warnings recorded.",
+    "No warnings match this account search.": "No warnings match this account search."
 },
     "nplurals=2; plural=(n != 1);"
 );

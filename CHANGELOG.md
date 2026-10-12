@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Add a visible heading and explanation for group mapping warnings. Distinguish an empty warning list from a search without matching accounts in German and English.
+
 ## 0.6.8
 
 - Display the club's received role catalog once per exact role name, with role search and bounded pagination. Replace the per-account role snapshot panel.
