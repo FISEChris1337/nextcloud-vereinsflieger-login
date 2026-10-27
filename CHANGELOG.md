@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Describe optional IP protection, HTTPS blocklists, whitelisting and the parallel app login log in the German and English App Store descriptions.
+
 ## 0.6.9
 
 - Add optional IP-based protection for Vereinsflieger or all native Nextcloud logins, with priority whitelisting, manual IPv4/IPv6/CIDR blocks, scheduled HTTPS feeds, last-valid snapshots, source-aware IP testing and a command-line recovery switch. Protection is disabled by default, with Vereinsflieger-only scope selected.

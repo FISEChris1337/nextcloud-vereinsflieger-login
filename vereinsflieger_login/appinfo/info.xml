@@ -20,6 +20,13 @@
 - Map received Vereinsflieger roles to Nextcloud groups. Local memberships and admin rights are preserved.
 - German and English admin settings with account links, role mapping, API usage and configurable login pauses.
 
+### IP protection and login logs
+- Optionally protect Vereinsflieger sign-in or all native Nextcloud logins, including app passwords, using IPv4/IPv6 addresses and CIDR networks.
+- Schedule HTTPS blocklist downloads, add manual blocks and use a priority whitelist. Failed downloads retain the last valid list.
+- View IPv4/IPv6 entry counts, choose refresh intervals and test an IP to identify the matching source and network. Optionally email administrators after repeated download failures.
+- Enable a separate app login log with search, severity filters and configurable retention while keeping normal Nextcloud logging active.
+- IP protection and the separate app log are disabled by default. Existing browser sessions remain active; configure trusted proxies correctly to identify real client IPs.
+
 Independent community integration. Not an official Vereinsflieger product.</description>
   <description lang="de">Mitglieder deines Vereins melden sich mit ihren Vereinsflieger-Zugangsdaten an Nextcloud an.
 
@@ -36,6 +43,13 @@ Independent community integration. Not an official Vereinsflieger product.</desc
 ### Rollen und Verwaltung
 - Empfangene Vereinsflieger-Rollen Nextcloud-Gruppen zuordnen. Lokale Gruppenmitgliedschaften und Adminrechte bleiben erhalten.
 - Deutsche und englische Adminoberfläche mit Kontoverknüpfungen, Rollenmapping, API-Verbrauch und konfigurierbaren Anmeldesperren.
+
+### IP-Schutz und Anmeldeprotokolle
+- Optionaler Schutz der Vereinsflieger-Anmeldung oder aller nativen Nextcloud-Anmeldungen einschließlich App-Passwörtern anhand von IPv4-/IPv6-Adressen und CIDR-Netzen.
+- Automatische HTTPS-Sperrlistenabrufe, manuelle Sperren und eine Whitelist mit Vorrang. Bei fehlgeschlagenen Downloads bleibt die letzte gültige Liste erhalten.
+- IPv4-/IPv6-Eintragszahlen, auswählbare Aktualisierungsintervalle und IP-Prüfung mit passender Quelle und Netz. Auf Wunsch Admin-Benachrichtigung bei wiederholten Downloadfehlern.
+- Optionales eigenes App-Anmeldeprotokoll mit Suche, Schweregradfilter und einstellbarer Aufbewahrung. Die normale Nextcloud-Protokollierung läuft weiter.
+- IP-Schutz und eigenes App-Protokoll sind standardmäßig ausgeschaltet. Bestehende Browser-Sitzungen bleiben aktiv; vertrauenswürdige Proxys müssen für die Erkennung echter Client-IPs korrekt konfiguriert sein.
 
 Unabhängige Community-Integration. Kein offizielles Vereinsflieger-Produkt.</description>
   <version>0.6.9</version>
