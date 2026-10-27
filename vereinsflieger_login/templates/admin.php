@@ -13,6 +13,7 @@ declare(strict_types=1);
         <span class="vf-badge"><?php p($_['settings']['enabled'] ? $l->t('Login enabled') : $l->t('Login disabled')); ?></span>
     </header>
     <nav class="vf-nav" aria-label="<?php p($l->t('Settings sections')); ?>"><a href="#vf-connection"><?php p($l->t('Connection')); ?></a><a href="#vf-protection"><?php p($l->t('Login protection')); ?></a><a href="#vf-accounts"><?php p($l->t('Accounts')); ?></a><a href="#vf-roles"><?php p($l->t('Roles')); ?></a><a href="#vf-maintenance"><?php p($l->t('Maintenance')); ?></a></nav>
+    <?php require __DIR__ . '/blocklists.php'; ?>
     <form id="vf-settings-form">
         <section class="vf-card" id="vf-connection">
             <h3><?php p($l->t('Connection to Vereinsflieger')); ?></h3><p><?php p($l->t('Find your AppKey in Vereinsflieger under Stammdaten → Einstellungen → REST Interface.')); ?></p>
@@ -105,10 +106,11 @@ declare(strict_types=1);
             <p class="vf-hint"><?php p($l->t('All role names received for this club, each shown once. New roles are added after successful sign-ins and become available for group mapping.')); ?></p>
             <div id="vf-received-roles" data-vf-list="roles" aria-labelledby="vf-received-roles-heading"></div>
         </section>
+        <?php require __DIR__ . '/journal.php'; ?>
         <section class="vf-card" id="vf-maintenance">
             <h3><?php p($l->t('Maintenance & updates')); ?></h3>
             <dl class="vf-facts">
-                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.8</dd>
+                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.9</dd>
                 <dt>Nextcloud</dt><dd>33–35 · PHP ≥ 8.3</dd>
                 <dt><?php p($l->t('Local login')); ?></dt><dd><a id="vf-local-login-url" href="<?php p($_['localLoginUrl']); ?>"><?php p($_['localLoginUrl']); ?></a></dd>
                 <dt><?php p($l->t('Remember me')); ?></dt>
@@ -123,6 +125,7 @@ declare(strict_types=1);
                 <dt><?php p($l->t('Source code')); ?></dt><dd><a id="vf-source-url" href="https://github.com/FISEChris1337/nextcloud-vereinsflieger-login" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
             </dl>
             <p><?php p($l->t('Back up app configuration and database before updating. Test new Nextcloud major versions before use.')); ?></p>
+            <?php require __DIR__ . '/news.php'; ?>
         </section>
         <footer class="vf-actions"><p id="vf-message" role="status" aria-live="polite"><?php p($l->t('Changes are applied when you save.')); ?></p><button type="submit" class="primary"><?php p($l->t('Save settings')); ?></button></footer>
     </form>

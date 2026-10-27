@@ -11,11 +11,13 @@ $syntaxCount = 0;
 foreach ($files as $file) {
     if ($file->getExtension() === 'php') { execute([PHP_BINARY, '-l', $file->getPathname()]); ++$syntaxCount; }
 }
-if (!extension_loaded('mbstring') || !extension_loaded('pdo_sqlite')) { fwrite(STDERR, "Test extensions mbstring and pdo_sqlite are required.\n"); exit(1); }
+if (!extension_loaded('mbstring') || !extension_loaded('pdo_sqlite') || !extension_loaded('curl')) { fwrite(STDERR, "Test extensions mbstring, pdo_sqlite and curl are required.\n"); exit(1); }
 require $root . '/tests/run.php';
 if (is_file($root . '/tests/session.php')) { execute([PHP_BINARY, $root . '/tests/session.php']); }
 execute([PHP_BINARY, $root . '/tests/native-guard.php']);
-execute([PHP_BINARY, '-d', 'extension_dir=' . ini_get('extension_dir'), '-d', 'extension=mbstring', '-d', 'extension=pdo_sqlite', $root . '/tests/limits.php']);
-execute([PHP_BINARY, '-d', 'extension_dir=' . ini_get('extension_dir'), '-d', 'extension=mbstring', '-d', 'extension=pdo_sqlite', $root . '/tests/roles.php']);
-execute([PHP_BINARY, '-d', 'extension_dir=' . ini_get('extension_dir'), '-d', 'extension=mbstring', '-d', 'extension=pdo_sqlite', $root . '/tests/role-migration.php']);
+execute([PHP_BINARY, $root . '/tests/ip-blocklists.php']);
+execute([PHP_BINARY, $root . '/tests/login-audit.php']);
+execute([PHP_BINARY, $root . '/tests/limits.php']);
+execute([PHP_BINARY, $root . '/tests/roles.php']);
+execute([PHP_BINARY, $root . '/tests/role-migration.php']);
 echo "\n$syntaxCount app PHP files checked.\n";

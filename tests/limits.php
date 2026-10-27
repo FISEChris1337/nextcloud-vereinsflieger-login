@@ -143,7 +143,14 @@ namespace {
     $file = tempnam(sys_get_temp_dir(), 'vf-counter-'); $connection = new SqlConnection($file); $children = [];
     try {
         for ($i = 0; $i < 4; ++$i) {
-            $cmd = [PHP_BINARY, '-n', '-d', 'extension_dir=' . ini_get('extension_dir'), '-d', 'extension=pdo_sqlite', __FILE__, 'worker', $file];
+            $cmd = [PHP_BINARY, '-n', '-d', 'extension_dir=' . ini_get('extension_dir')];
+            if (is_file(ini_get('extension_dir') . '/pdo.' . PHP_SHLIB_SUFFIX) || is_file(ini_get('extension_dir') . '/php_pdo.' . PHP_SHLIB_SUFFIX)) {
+                array_push($cmd, '-d', 'extension=pdo');
+            }
+            if (is_file(ini_get('extension_dir') . '/pdo_sqlite.' . PHP_SHLIB_SUFFIX) || is_file(ini_get('extension_dir') . '/php_pdo_sqlite.' . PHP_SHLIB_SUFFIX)) {
+                array_push($cmd, '-d', 'extension=pdo_sqlite');
+            }
+            array_push($cmd, __FILE__, 'worker', $file);
             $child = proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
             if (!is_resource($child)) { throw new \RuntimeException('Worker failed to start'); } fclose($pipes[0]); $children[] = [$child, $pipes];
         }

@@ -9,7 +9,7 @@
     "playwright": "1.63.0"
   },
   "scripts": {
-    "check:js": "node --check vereinsflieger_login/js/admin.js && node --check vereinsflieger_login/js/login.js",
+    "check:js": "node --check vereinsflieger_login/js/admin.js && node --check vereinsflieger_login/js/login.js && node --check vereinsflieger_login/js/blocklists.js && node --check vereinsflieger_login/js/journal.js",
     "test:ui": "node tests/ui.cjs"
   }
 }

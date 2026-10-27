@@ -26,6 +26,8 @@ Use English source messages and Nextcloud’s `IL10N`/`OC.L10N` APIs. Edit `vere
 
 ## Nextcloud runtime checks
 
+The [IP blocklist implementation](IP_BLOCKLISTS.md) has isolated parser, downloader, snapshot, scope and notification checks in `tests/ip-blocklists.php`. `tests/login-audit.php` covers the [parallel app journal](LOGIN_LOG.md), bounded retention, literal SQL searches and shared runtime settings across independent database connections. Both are included in `tools/check.php`, which requires mbstring, pdo_sqlite and curl. They use synthetic HTTP/DNS/mail/storage adapters without external downloads or real email. Before release, also verify native login events, both logging sinks, CSRF/admin enforcement, German/English browser rendering and cron scheduling on each supported Nextcloud version. Give each development candidate its own metadata version to invalidate cached JavaScript and translation URLs; this is separate from publishing a release.
+
 Native session, two-factor and token APIs are isolated in the session adapters. Test each supported Nextcloud major version before release; a source comparison is not a runtime acceptance test.
 
 The CLI and browser helpers in `tools/` and `tests/runtime-*.cjs` use disposable fixtures. Run configuration-changing helpers only on an isolated instance without operator configuration. `tools/nextcloud-protection-runtime.php` uses separate synthetic counter keys without provider calls or application configuration changes. Browser helpers take a protected external JSON fixture with temporary `uid`, `password` and `url`; never commit this fixture.

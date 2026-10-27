@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+#vf-ip-protection textarea { width: 100%; min-height: 100px; resize: vertical; font-family: monospace; }
+#vf-ip-protection label { display: block; margin: 12px 0; }
+#vf-ip-protection .vf-check { display: flex; align-items: center; gap: 10px; }
+#vf-ip-protection label > select { display: block; max-width: 100%; margin-top: 6px; }
+.vf-ip-source { border: 1px solid var(--color-border); border-radius: 10px; padding: 16px; margin: 14px 0; }
+.vf-ip-source input[type="url"] { width: 100%; min-width: 0; }
+.vf-ip-source button { margin: 4px; }
+#vf-ip-message, #vf-ip-test-result { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vf-ip-totals { font-weight: 600; }
+.vf-ip-recommendation { padding: 14px 16px; border-radius: 8px; background: var(--color-background-dark); }
+.vf-ip-recommendation a { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+.vf-ip-recommendation span { display: block; margin-top: 8px; font-size: 12px; }
+.vf-ip-source .vf-hint { white-space: pre-line; }
+.vf-journal-entry { border-bottom: 1px solid var(--color-border); padding: 12px 4px; overflow-wrap: anywhere; font-size: 13px; }
+.vf-journal-entry strong { display: block; margin-bottom: 5px; }
+#vf-journal-items { max-height: 420px; }

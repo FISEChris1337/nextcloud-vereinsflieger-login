@@ -38,10 +38,11 @@ Independent community integration. Not an official Vereinsflieger product.</desc
 - Deutsche und englische Adminoberfläche mit Kontoverknüpfungen, Rollenmapping, API-Verbrauch und konfigurierbaren Anmeldesperren.
 
 Unabhängige Community-Integration. Kein offizielles Vereinsflieger-Produkt.</description>
-  <version>0.6.8</version>
+  <version>0.6.9</version>
   <licence>AGPL-3.0-or-later</licence>
   <author>Vereinsflieger Login contributors</author>
   <namespace>VereinsfliegerLogin</namespace>
+  <types><authentication/></types>
   <documentation><admin>https://github.com/FISEChris1337/nextcloud-vereinsflieger-login/blob/main/docs/CONFIGURATION.md</admin></documentation>
   <category>security</category>
   <category>integration</category>
@@ -52,5 +53,7 @@ Unabhängige Community-Integration. Kein offizielles Vereinsflieger-Produkt.</de
   <screenshot>https://raw.githubusercontent.com/FISEChris1337/nextcloud-vereinsflieger-login/v0.6.8/docs/screenshots/roles-de.png</screenshot>
   <screenshot>https://raw.githubusercontent.com/FISEChris1337/nextcloud-vereinsflieger-login/v0.6.8/docs/screenshots/accounts-de.png</screenshot>
   <dependencies><php min-version="8.3"/><nextcloud min-version="33" max-version="35"/></dependencies>
+  <background-jobs><job>OCA\VereinsfliegerLogin\BackgroundJob\RefreshIpBlocklists</job></background-jobs>
+  <commands><command>OCA\VereinsfliegerLogin\Command\DisableIpProtection</command></commands>
   <settings><admin>OCA\VereinsfliegerLogin\Settings\Admin</admin><admin-section>OCA\VereinsfliegerLogin\Settings\Section</admin-section></settings>
 </info>

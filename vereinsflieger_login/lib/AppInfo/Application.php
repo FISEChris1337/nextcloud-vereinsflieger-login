@@ -25,6 +25,9 @@ final class Application extends App implements IBootstrap
     }
     public function register(IRegistrationContext $context): void
     {
+        foreach ([\OCP\User\Events\BeforeUserLoggedInEvent::class, \OCP\User\Events\BeforeUserLoggedInWithCookieEvent::class, \OCP\User\Events\PostLoginEvent::class] as $event) {
+            $context->registerEventListener($event, \OCA\VereinsfliegerLogin\Listener\IpLoginGuard::class, 1000);
+        }
         $context->registerEventListener(\OCP\User\Events\PostLoginEvent::class, \OCA\VereinsfliegerLogin\Listener\NativeLoginGuard::class);
         $context->registerEventListener(\OCP\User\Events\UserDeletedEvent::class, \OCA\VereinsfliegerLogin\Listener\DeletedAccountCleanup::class);
         if ($this->getContainer()->get(Configuration::class)->isEnabled()) {

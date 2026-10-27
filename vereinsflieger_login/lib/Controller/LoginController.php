@@ -38,7 +38,9 @@ final class LoginController extends Controller
         private LoggerInterface $logger,
         private PasswordlessSession $passwordless,
         private ProfileSynchronizer $profiles,
-        private \OCP\IL10N $l10n
+        private \OCP\IL10N $l10n,
+        private \OCA\VereinsfliegerLogin\Service\IpBlocklists $ipLists,
+        private \OCA\VereinsfliegerLogin\Service\LoginAudit $audit
     ) {
         parent::__construct('vereinsflieger_login', $request);
     }
@@ -83,15 +85,28 @@ final class LoginController extends Controller
         }
         $this->session->remove(self::PENDING);
         if (!$this->settings->isEnabled()) {
+            $this->audit->record('login_refused', 'warning', $username, $this->request->getRemoteAddress(), 'sso_disabled');
             return $this->page($this->l10n->t('Vereinsflieger login is currently disabled.'), 503);
         }
         if ($this->request->getServerProtocol() !== 'https') {
+            $this->audit->record('login_refused', 'warning', $username, $this->request->getRemoteAddress(), 'https_required');
             return $this->page($this->l10n->t('HTTPS is required to log in.'), 403);
         }
         $ip = $this->request->getRemoteAddress();
         try {
+            $decision = $this->ipLists->decision($ip, 'sso');
+            if ($decision['blocked'] ?? false) {
+                $this->audit->record('login_blocked', 'warning', $username, $ip, $decision['reason'], 'sso', $decision);
+                return $this->page($this->l10n->t('Login from this IP address is blocked. Contact your administrator.'), 403);
+            }
+        } catch (\Throwable) {
+            $this->audit->record('login_error', 'error', $username, $ip, 'ip_check_unavailable');
+            return $this->page($this->l10n->t('IP protection is temporarily unavailable. Contact your administrator.'), 503);
+        }
+        try {
             $this->throttler->sleepDelayOrThrowOnMax($ip, 'vereinsflieger_login');
         } catch (\OCP\Security\Bruteforce\MaxDelayReached) {
+            $this->audit->record('login_refused', 'warning', $username, $ip, 'nextcloud_throttle');
             return $this->page($this->l10n->t('Too many login attempts. Please try again later.'), 429);
         }
         $started = false;
@@ -113,8 +128,7 @@ final class LoginController extends Controller
             $this->throttler->resetDelay($ip, 'vereinsflieger_login', []);
             return new RedirectResponse($target);
         } catch (ApiException $e) {
-            $safeUsername = mb_check_encoding($username, 'UTF-8') ? preg_replace('/\p{C}/u', '', mb_strcut(trim($username), 0, 254, 'UTF-8')) : '[invalid UTF-8]';
-            $this->logger->warning(sprintf('sign-in refused for "%s" from %s (%s)', $safeUsername, $ip, $e->reason), ['app' => 'vereinsflieger_login', 'reason' => $e->reason, 'username' => $safeUsername, 'ip' => $ip]);
+            $this->audit->record('login_refused', 'warning', $username, $ip, $e->reason);
             $messages = ['two_factor' => $this->l10n->t('Enter your password and current Vereinsflieger 2FA code.'),
                 'local_only' => $this->l10n->t('This account may only use local Nextcloud login.'),
                 'not_linked' => $this->l10n->t('This account is not linked yet. Ask your club administrator to link your Vereinsflieger ID or use local login.'),
@@ -137,11 +151,12 @@ final class LoginController extends Controller
                 $response->addHeader('Retry-After', (string)max(1, $e->retryAfter));
             }
             return $response;
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
             if ($started) {
                 $this->userSession->logout();
             }
             // Do not log exceptions: HTTP client exceptions can contain credentials.
+            $this->audit->record('login_error', 'error', $username, $ip, 'unexpected', 'sso', [], get_class($e));
             return $this->page($this->l10n->t('Login could not be completed. Local accounts can use local login.'), 503);
         }
     }
@@ -155,6 +170,12 @@ final class LoginController extends Controller
             return new RedirectResponse($this->urls->linkToDefaultPageUrl());
         }
         try {
+            $decision = $this->ipLists->decision($this->request->getRemoteAddress(), 'sso');
+            if ($decision['blocked'] ?? false) {
+                $this->audit->record('login_blocked', 'warning', $user?->getUID() ?? '', $this->request->getRemoteAddress(), $decision['reason'], 'sso', $decision);
+                $this->userSession->logout();
+                return $this->page($this->l10n->t('Login from this IP address is blocked. Contact your administrator.'), 403);
+            }
             if (!is_array($pending) || !$user || ($pending['uid'] ?? '') !== $user->getUID() || time() - ($pending['created'] ?? 0) > 300 ||
                 !$this->settings->isEnabled() || ($pending['cid'] ?? '') !== $this->settings->read()['cid'] ||
                 $this->settings->linkedUid((string)$pending['vfUid']) !== $user->getUID() || $this->settings->isExcluded($user->getUID())) {
@@ -169,9 +190,10 @@ final class LoginController extends Controller
             $this->passwordless->complete();
             $this->events->dispatchTyped(new UserLoggedInEvent($user, $user->getUID(), null, false));
             $ip = $this->request->getRemoteAddress();
-            $this->logger->info(sprintf('sign-in granted for "%s" from %s', $user->getUID(), $ip), ['app' => 'vereinsflieger_login', 'username' => $user->getUID(), 'ip' => $ip]);
+            $this->audit->record('login_success', 'info', $user->getUID(), $ip, ($decision['reason'] ?? '') === 'whitelist' ? 'whitelist' : '');
             return new RedirectResponse($this->targets->safe($pending['redirectUrl'] ?? null) ?? $this->urls->linkToDefaultPageUrl());
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->audit->record('login_error', 'warning', $user?->getUID() ?? '', $this->request->getRemoteAddress(), 'incomplete', 'sso', [], get_class($e));
             $this->userSession->logout();
             return $this->page($this->l10n->t('Login not completed. Please log in again.'), 403);
         }

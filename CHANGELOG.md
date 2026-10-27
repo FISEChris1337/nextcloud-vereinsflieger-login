@@ -2,7 +2,14 @@
 
 ## Unreleased
 
-Add a visible heading and explanation for group mapping warnings. Distinguish an empty warning list from a search without matching accounts in German and English.
+## 0.6.9
+
+- Add optional IP-based protection for Vereinsflieger or all native Nextcloud logins, with priority whitelisting, manual IPv4/IPv6/CIDR blocks, scheduled HTTPS feeds, last-valid snapshots, source-aware IP testing and a command-line recovery switch. Protection is disabled by default, with Vereinsflieger-only scope selected.
+- Show IPv4/IPv6 entry counts per feed and in total, offer preset refresh intervals and optionally notify administrators after consecutive download failures. Include an IPv64 recommendation with its component lists and source overview.
+- Add an optional app-owned login journal between Roles and Maintenance while retaining native logging, with source/CIDR evidence for refusals, search, severity filters and configurable bounded retention.
+- Share runtime policy and snapshot generations through the database so cron and web workers immediately use updated lists and whitelist settings.
+- Add a collapsible, locally bundled What’s new / Changelog section in Maintenance, with German and English highlights for the current and recent versions.
+- Clarify group mapping warnings and distinguish an empty warning list from a search without matching accounts in German and English.
 
 ## 0.6.8
 

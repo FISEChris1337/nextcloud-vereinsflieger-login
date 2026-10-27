@@ -24,7 +24,7 @@ use Psr\Log\LoggerInterface;
 
 final class LoginSession
 {
-    public function __construct(private Session $userSession, private Manager $twoFactor, private MandatoryTwoFactor $mandatory, private IURLGenerator $urls, private IEventDispatcher $events, private IConfig $config, private LoggerInterface $logger, private LoginProof $proof)
+    public function __construct(private Session $userSession, private Manager $twoFactor, private MandatoryTwoFactor $mandatory, private IURLGenerator $urls, private IEventDispatcher $events, private IConfig $config, private LoggerInterface $logger, private LoginProof $proof, private ?LoginAudit $audit = null)
     {
     }
     public function canRemember(): bool
@@ -73,6 +73,7 @@ final class LoginSession
             // Log only fixed stages and class names. Never exception messages,
             // arguments, requests, stacks or credentials.
             $this->logger->error('native session failed', ['app' => 'vereinsflieger_login', 'stage' => $stage, 'exceptionType' => get_class($e)]);
+            $this->audit?->append(['eventcode' => 'session_error', 'severity' => 'error', 'channel' => 'sso', 'username' => $user->getUID(), 'ipaddress' => $request->getRemoteAddress(), 'reason' => $stage === 'two_factor' ? 'two_factor_stage' : $stage, 'detail' => get_class($e)]);
             $this->userSession->logout();
             throw $e;
         } finally {

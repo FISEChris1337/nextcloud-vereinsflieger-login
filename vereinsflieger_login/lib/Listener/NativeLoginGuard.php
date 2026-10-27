@@ -17,7 +17,7 @@ use OCP\User\Events\PostLoginEvent;
 
 final class NativeLoginGuard implements IEventListener
 {
-    public function __construct(private Configuration $settings, private LoginProof $proof, private IUserSession $users, private IRequest $request, private \OCP\IL10N $l10n)
+    public function __construct(private Configuration $settings, private LoginProof $proof, private IUserSession $users, private IRequest $request, private \OCP\IL10N $l10n, private ?\OCA\VereinsfliegerLogin\Service\LoginAudit $audit = null)
     {
     }
     public function handle(Event $event): void
@@ -32,6 +32,7 @@ final class NativeLoginGuard implements IEventListener
         // Native completeLogin has already set the active user. Clear it before
         // throwing so the failed request cannot retain a partially logged-in user.
         $this->users->setUser(null);
+        $this->audit?->record('login_refused', 'warning', $uid, $this->request->getRemoteAddress(), 'sso_required', 'native');
         if ($this->request->getHeader('Authorization') !== '') {
             throw new PasswordLoginForbiddenException();
         }
