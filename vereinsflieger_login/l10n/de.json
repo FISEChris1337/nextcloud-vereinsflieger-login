@@ -1,10 +1,14 @@
 {
   "translations": {
     "Login & club roles": "Anmeldung & Vereinsrollen",
+    "Time zone": "Zeitzone",
+    "Time zone for SSO accounts": "Zeitzone für SSO-Konten",
+    "Choose the time zone used for new SSO accounts and existing SSO accounts without a personal time zone.": "Wähle die Zeitzone für neue SSO-Konten und bestehende SSO-Konten ohne eigene Zeitzone.",
+    "Use server time zone when saving": "Beim Speichern Serverzeitzone verwenden",
+    "The server option saves the server time zone (UTC if unavailable). New accounts receive the saved value immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.": "Die Serveroption speichert die Serverzeitzone (falls nicht verfügbar: UTC). Neue Konten erhalten den gespeicherten Wert sofort; bestehende SSO-Konten nach der nächsten vollständig abgeschlossenen Anmeldung, sofern ihre eigene Zeitzone leer ist.",
     "Configurable default time zone for new SSO accounts and existing accounts without a personal time zone.": "Konfigurierbare Standardzeitzone für neue SSO-Konten und bestehende Konten ohne eigene Zeitzone.",
     "Choose a valid time zone.": "Eine gültige Zeitzone auswählen.",
     "Default time zone for SSO accounts": "Standardzeitzone für SSO-Konten",
-    "Use an IANA time zone such as Europe/Berlin. If left empty, the server time zone is saved (UTC if unavailable). New accounts receive it immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.": "Eine IANA-Zeitzone wie Europe/Berlin verwenden. Bleibt das Feld leer, wird die Serverzeitzone gespeichert (falls nicht verfügbar: UTC). Neue Konten erhalten sie sofort; bestehende SSO-Konten nach der nächsten vollständig abgeschlossenen Anmeldung, sofern ihre eigene Zeitzone leer ist.",
     "Connect existing accounts. Assign club roles to groups.": "Bestehende Konten verbinden. Vereinsrollen gezielt zuordnen.",
     "Independent community app. Not an official Vereinsflieger product.": "Unabhängige Community-App. Kein offizielles Vereinsflieger-Produkt.",
     "Login enabled": "Anmeldung aktiv",

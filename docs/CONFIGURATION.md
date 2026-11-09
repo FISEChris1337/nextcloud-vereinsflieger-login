@@ -20,7 +20,7 @@ The unknown local account password is validated against Nextcloud's active accou
 
 After a completed login, including required Nextcloud two-factor authentication, verified first and last names update the linked account's display name. Existing account ID, files, email, language preference and administrator rights are preserved. Newly provisioned accounts inherit the login language.
 
-**Default time zone for SSO accounts** accepts an IANA time zone such as `Europe/Berlin`. An empty field resolves to Nextcloud's `default_timezone` when the settings are saved; if that setting is absent or invalid, `UTC` is saved. Newly provisioned accounts receive this time zone. After the next completed SSO login, existing linked accounts receive it only when their personal Nextcloud time zone is empty. A personal time zone is never overwritten. Older installations use the server default until the admin settings are saved again.
+**Default time zone for SSO accounts** has its own admin box above Maintenance. It offers `Europe/Berlin`, `UTC` and other valid time zones in a selection list. The server option resolves to Nextcloud's `default_timezone` when the settings are saved; if that setting is absent or invalid, `UTC` is saved. Newly provisioned accounts receive this time zone. After the next completed SSO login, existing linked accounts receive it only when their personal Nextcloud time zone is empty. A personal time zone is never overwritten. Older installations use the server default until the admin settings are saved again.
 
 While the app is enabled, linked SSO accounts cannot authenticate with their local account password, even after resetting it. Native Nextcloud app passwords remain usable. Explicitly excluded accounts retain local password login.
 

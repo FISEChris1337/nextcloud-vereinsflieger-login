@@ -12,7 +12,7 @@ declare(strict_types=1);
         <div><span class="vf-eyebrow">VEREINSFLIEGER LOGIN</span><h2><?php p($l->t('Login & club roles')); ?></h2><small><?php p($l->t('Independent community app. Not an official Vereinsflieger product.')); ?></small><p><?php p($l->t('Connect existing accounts. Assign club roles to groups.')); ?></p></div>
         <span class="vf-badge"><?php p($_['settings']['enabled'] ? $l->t('Login enabled') : $l->t('Login disabled')); ?></span>
     </header>
-    <nav class="vf-nav" aria-label="<?php p($l->t('Settings sections')); ?>"><a href="#vf-connection"><?php p($l->t('Connection')); ?></a><a href="#vf-protection"><?php p($l->t('Login protection')); ?></a><a href="#vf-accounts"><?php p($l->t('Accounts')); ?></a><a href="#vf-roles"><?php p($l->t('Roles')); ?></a><a href="#vf-maintenance"><?php p($l->t('Maintenance')); ?></a></nav>
+    <nav class="vf-nav" aria-label="<?php p($l->t('Settings sections')); ?>"><a href="#vf-connection"><?php p($l->t('Connection')); ?></a><a href="#vf-protection"><?php p($l->t('Login protection')); ?></a><a href="#vf-accounts"><?php p($l->t('Accounts')); ?></a><a href="#vf-roles"><?php p($l->t('Roles')); ?></a><a href="#vf-timezone"><?php p($l->t('Time zone')); ?></a><a href="#vf-maintenance"><?php p($l->t('Maintenance')); ?></a></nav>
     <?php require __DIR__ . '/blocklists.php'; ?>
     <form id="vf-settings-form">
         <section class="vf-card" id="vf-connection">
@@ -81,7 +81,6 @@ declare(strict_types=1);
                 print_unescaped('checked');
             } ?>><?php p($l->t('Create new members on their first successful Vereinsflieger login')); ?></label>
             <p class="vf-hint"><?php p($l->t('Requires first name, last name and a valid email. Club ID and stable VF uid are saved. Existing email addresses require a manual link or explicitly enabled email migration.')); ?></p>
-            <label><?php p($l->t('Default time zone for SSO accounts')); ?><input name="defaultTimezone" maxlength="100" value="<?php p($_['settings']['defaultTimezone']); ?>" placeholder="Europe/Berlin" autocomplete="off"><small><?php p($l->t('Use an IANA time zone such as Europe/Berlin. If left empty, the server time zone is saved (UTC if unavailable). New accounts receive it immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.')); ?></small></label>
             <label><?php p($l->t('Local login only – exclude from Vereinsflieger')); ?><select name="excludedAccounts" multiple size="6" aria-describedby="vf-excluded-hint"><?php foreach ($_['accounts'] as $uid => $name) { ?><option value="<?php p($uid); ?>" <?php if (in_array((string)$uid, $_['settings']['excludedAccounts'], true)) {
                 print_unescaped('selected');
             } ?>><?php p($name . ' (' . $uid . ')'); ?></option><?php } ?></select></label>
@@ -108,10 +107,20 @@ declare(strict_types=1);
             <div id="vf-received-roles" data-vf-list="roles" aria-labelledby="vf-received-roles-heading"></div>
         </section>
         <?php require __DIR__ . '/journal.php'; ?>
+        <section class="vf-card" id="vf-timezone">
+            <h3><?php p($l->t('Time zone for SSO accounts')); ?></h3>
+            <p class="vf-hint"><?php p($l->t('Choose the time zone used for new SSO accounts and existing SSO accounts without a personal time zone.')); ?></p>
+            <label><?php p($l->t('Default time zone for SSO accounts')); ?><select name="defaultTimezone">
+                <option value=""><?php p($l->t('Use server time zone when saving')); ?></option>
+                <?php foreach (['Europe/Berlin', 'UTC'] as $timezone) { ?><option value="<?php p($timezone); ?>" <?php if ($_['settings']['defaultTimezone'] === $timezone) { ?>selected<?php } ?>><?php p($timezone); ?></option><?php } ?>
+                <?php foreach (\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC) as $timezone) { if (in_array($timezone, ['Europe/Berlin', 'UTC'], true)) { continue; } ?><option value="<?php p($timezone); ?>" <?php if ($_['settings']['defaultTimezone'] === $timezone) { ?>selected<?php } ?>><?php p($timezone); ?></option><?php } ?>
+            </select></label>
+            <p class="vf-hint"><?php p($l->t('The server option saves the server time zone (UTC if unavailable). New accounts receive the saved value immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.')); ?></p>
+        </section>
         <section class="vf-card" id="vf-maintenance">
             <h3><?php p($l->t('Maintenance & updates')); ?></h3>
             <dl class="vf-facts">
-                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.10-dev.1</dd>
+                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.10-dev.2</dd>
                 <dt>Nextcloud</dt><dd>33–35 · PHP ≥ 8.3</dd>
                 <dt><?php p($l->t('Local login')); ?></dt><dd><a id="vf-local-login-url" href="<?php p($_['localLoginUrl']); ?>"><?php p($_['localLoginUrl']); ?></a></dd>
                 <dt><?php p($l->t('Remember me')); ?></dt>
