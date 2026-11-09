@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.10
 
 Add a configurable default time zone for new SSO accounts and fill missing time zones for existing linked accounts after their next completed login.
 

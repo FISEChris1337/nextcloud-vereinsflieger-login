@@ -120,7 +120,7 @@ declare(strict_types=1);
         <section class="vf-card" id="vf-maintenance">
             <h3><?php p($l->t('Maintenance & updates')); ?></h3>
             <dl class="vf-facts">
-                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.10-dev.2</dd>
+                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.10</dd>
                 <dt>Nextcloud</dt><dd>33–35 · PHP ≥ 8.3</dd>
                 <dt><?php p($l->t('Local login')); ?></dt><dd><a id="vf-local-login-url" href="<?php p($_['localLoginUrl']); ?>"><?php p($_['localLoginUrl']); ?></a></dd>
                 <dt><?php p($l->t('Remember me')); ?></dt>

@@ -52,7 +52,7 @@ Independent community integration. Not an official Vereinsflieger product.</desc
 - IP-Schutz und eigenes App-Protokoll sind standardmäßig ausgeschaltet. Bestehende Browser-Sitzungen bleiben aktiv; vertrauenswürdige Proxys müssen für die Erkennung echter Client-IPs korrekt konfiguriert sein.
 
 Unabhängige Community-Integration. Kein offizielles Vereinsflieger-Produkt.</description>
-  <version>0.6.10-dev.2</version>
+  <version>0.6.10</version>
   <licence>AGPL-3.0-or-later</licence>
   <author>Vereinsflieger Login contributors</author>
   <namespace>VereinsfliegerLogin</namespace>
