@@ -44,8 +44,8 @@ namespace {
     }
     $l = new TestL10N();
     final class MemoryConfig implements \OCP\IConfig {
-        public array $app = []; public array $user = [];
-        public function getSystemValue(string $key, mixed $default = ''): mixed { return $key === 'secret' ? 'isolated-test-secret' : $default; }
+        public array $app = []; public array $user = []; public array $system = [];
+        public function getSystemValue(string $key, mixed $default = ''): mixed { return $key === 'secret' ? 'isolated-test-secret' : ($this->system[$key] ?? $default); }
         public function getAppValue(string $app, string $key, string $default = ''): string { return $this->app[$key] ?? $default; }
         public function setAppValue(string $app, string $key, string $value): void { $this->app[$key] = $value; }
         public function getUserValue(string $uid, string $app, string $key, string $default = ''): string { return $this->user[$uid][$key] ?? $default; }

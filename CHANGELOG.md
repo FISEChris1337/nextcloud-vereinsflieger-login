@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Add a configurable default time zone for new SSO accounts and fill missing time zones for existing linked accounts after their next completed login.
+
 Describe optional IP protection, HTTPS blocklists, whitelisting and the parallel app login log in the German and English App Store descriptions.
 
 ## 0.6.9

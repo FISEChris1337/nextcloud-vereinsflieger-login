@@ -4,10 +4,21 @@ declare(strict_types=1);
 // Shares the isolated fakes and assertion functions from run.php.
 use OCA\VereinsfliegerLogin\Service\{AccountLinks, AccountResolver, UserProvisioner, ReturnTarget, DefaultLoginRedirect, Configuration, Identity, RoleSynchronizer};
 $accountDb = new MemoryConfig(); $accountUsers = new Users(); $accountGroups = new Groups();
+$accountDb->system['default_timezone'] = 'Europe/Berlin';
 $accountLinks = new AccountLinks(new SqlConnection());
 $accountCfg = new Configuration($accountDb, new Crypto(), $accountUsers, $accountGroups, $catalog, $accountLinks);
 $accountBase = array_replace($base, ['enabled' => true, 'createAccounts' => true, 'links' => [], 'roleMap' => [], 'excludedAccounts' => [], 'defaultLogin' => false]);
 $accountCfg->save($accountBase);
+check($accountCfg->read()['defaultTimezone'] === 'Europe/Berlin', 'server time zone saved when admin field is omitted');
+$accountDb->system['default_timezone'] = 'Invalid/Server';
+$accountCfg->save(array_replace($accountBase, ['defaultTimezone' => '']));
+check($accountCfg->read()['defaultTimezone'] === 'UTC', 'invalid server time zone safely falls back to UTC');
+$accountDb->system['default_timezone'] = 'Europe/Berlin';
+$accountCfg->save(array_replace($accountBase, ['defaultTimezone' => '']));
+rejects(fn() => $accountCfg->save(array_replace($accountBase, ['defaultTimezone' => 'Invalid/Zone'])), 'invalid admin time zone rejected');
+check($accountCfg->read()['defaultTimezone'] === 'Europe/Berlin', 'invalid time zone does not alter saved settings');
+$accountCfg->save(array_replace($accountBase, ['defaultTimezone' => '']));
+check($accountCfg->read()['defaultTimezone'] === 'Europe/Berlin', 'blank admin time zone resolves to server setting');
 check(!$accountCfg->isSsoAccount('alice'), 'unlinked local account remains local');
 $localPasswords = new \OCA\VereinsfliegerLogin\Service\LocalAccountPassword(new class implements \OCP\EventDispatcher\IEventDispatcher {
     public function dispatchTyped(object $event): void {}
@@ -23,6 +34,15 @@ check($accountUsers->items['alice']->name === '' && count($accountUsers->items) 
 $newUser = $resolver->resolve($newIdentity);
 check($newUser->getUID() === 'vf_123_50' && $newUser->email === 'new@example.invalid' && $newUser->name === 'Anna Beispiel', 'new member gets stable ID name and email');
 check($accountDb->user['vf_123_50']['lang'] === 'de_DE', 'new account inherits native login language instead of an English default');
+check($accountDb->user['vf_123_50']['timezone'] === 'Europe/Berlin', 'new account receives saved default time zone');
+$accountCfg->save(array_replace($accountBase, ['defaultTimezone' => 'Europe/Paris']));
+$accountCfg->setDefaultTimezoneIfMissing($newUser);
+check($accountDb->user['vf_123_50']['timezone'] === 'Europe/Berlin', 'existing personal time zone is preserved');
+$accountCfg->setDefaultTimezoneIfMissing($accountUsers->items['alice']);
+check($accountDb->user['alice']['timezone'] === 'Europe/Paris', 'missing linked account time zone is filled after login');
+$accountDb->user['alice']['timezone'] = 'America/New_York';
+$accountCfg->setDefaultTimezoneIfMissing($accountUsers->items['alice']);
+check($accountDb->user['alice']['timezone'] === 'America/New_York', 'personal linked account time zone is not overwritten');
 check($accountDb->user['vf_123_50']['provisioned_vf_uid'] === '50' && $accountDb->user['vf_123_50']['provisioned_cid'] === '123', 'provider ID and club stored on new account');
 check($accountLinks->get('123', '50')['nextcloudUid'] === 'vf_123_50', 'persistent provider identity resolves new account');
 check($accountCfg->isSsoAccount('vf_123_50'), 'created provider account protected from native password login');

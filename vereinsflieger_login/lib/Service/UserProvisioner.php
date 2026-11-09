@@ -48,6 +48,7 @@ final class UserProvisioner
                 throw new \RuntimeException('Account creation failed');
             }
             $this->config->setUserValue($uid, 'core', 'lang', $language);
+            $this->settings->setDefaultTimezoneIfMissing($user);
         }
         $this->config->setUserValue($uid, 'vereinsflieger_login', 'provisioned_cid', $data['cid']);
         $this->config->setUserValue($uid, 'vereinsflieger_login', 'provisioned_vf_uid', $identity->uid);

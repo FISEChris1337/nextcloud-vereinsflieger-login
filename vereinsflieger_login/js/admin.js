@@ -357,6 +357,7 @@
                 syncRoles: form.elements.syncRoles.checked,
                 defaultLogin: form.elements.defaultLogin.checked,
                 createAccounts: form.elements.createAccounts.checked,
+                defaultTimezone: form.elements.defaultTimezone.value,
                 rememberMeDefault: form.elements.rememberMeDefault.checked,
                 showLocalLoginLink: form.elements.showLocalLoginLink.checked,
                 linkExistingByEmail: form.elements.linkExistingByEmail.checked,

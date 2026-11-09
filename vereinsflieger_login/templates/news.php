@@ -8,6 +8,10 @@ declare(strict_types=1);
 <details class="vf-news" id="vf-news">
     <summary><span><?php p($l->t('What’s new / Changelog')); ?></span><span class="vf-news-caption"><?php p($l->t('Changes included in this app version')); ?></span></summary>
     <div class="vf-news-content">
+        <article class="vf-news-release" aria-labelledby="vf-news-0610">
+            <h4 id="vf-news-0610">0.6.10-dev.1</h4>
+            <ul><li><strong><?php p($l->t('New')); ?></strong> <?php p($l->t('Configurable default time zone for new SSO accounts and existing accounts without a personal time zone.')); ?></li></ul>
+        </article>
         <article class="vf-news-release" aria-labelledby="vf-news-069">
             <h4 id="vf-news-069">0.6.9</h4>
             <ul>

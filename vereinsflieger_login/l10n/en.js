@@ -2,6 +2,10 @@ OC.L10N.register(
     "vereinsflieger_login",
     {
     "Login & club roles": "Login & club roles",
+    "Configurable default time zone for new SSO accounts and existing accounts without a personal time zone.": "Configurable default time zone for new SSO accounts and existing accounts without a personal time zone.",
+    "Choose a valid time zone.": "Choose a valid time zone.",
+    "Default time zone for SSO accounts": "Default time zone for SSO accounts",
+    "Use an IANA time zone such as Europe/Berlin. If left empty, the server time zone is saved (UTC if unavailable). New accounts receive it immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.": "Use an IANA time zone such as Europe/Berlin. If left empty, the server time zone is saved (UTC if unavailable). New accounts receive it immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.",
     "Connect existing accounts. Assign club roles to groups.": "Connect existing accounts. Assign club roles to groups.",
     "Independent community app. Not an official Vereinsflieger product.": "Independent community app. Not an official Vereinsflieger product.",
     "Login enabled": "Login enabled",

@@ -187,6 +187,7 @@ final class LoginController extends Controller
             $identity = ($pending['rolesDecoded'] ?? false) === true ? Identity::fromSession($identityData) : Identity::fromResponse($identityData);
             $this->profiles->apply($user, $identity);
             $this->roles->apply($user, $identity);
+            $this->settings->setDefaultTimezoneIfMissing($user);
             $this->passwordless->complete();
             $this->events->dispatchTyped(new UserLoggedInEvent($user, $user->getUID(), null, false));
             $ip = $this->request->getRemoteAddress();

@@ -10,6 +10,7 @@ namespace OCA\VereinsfliegerLogin\Service;
 
 use OCP\IConfig;
 use OCP\IGroupManager;
+use OCP\IUser;
 use OCP\IUserManager;
 use OCP\Security\ICrypto;
 
@@ -25,7 +26,19 @@ final class Configuration
         if (!is_array($data)) {
             throw new \RuntimeException('Invalid stored configuration.');
         }
-        return $data + ['enabled' => false, 'cid' => '', 'syncRoles' => false, 'links' => [], 'roleMap' => [], 'dailyApiBudget' => 400, 'defaultLogin' => false, 'createAccounts' => false, 'excludedAccounts' => [], 'showLocalLoginLink' => true, 'linkExistingByEmail' => false, 'rememberMeDefault' => true] + LoginProtection::DEFAULTS;
+        return $data + ['enabled' => false, 'cid' => '', 'syncRoles' => false, 'links' => [], 'roleMap' => [], 'dailyApiBudget' => 400, 'defaultLogin' => false, 'createAccounts' => false, 'excludedAccounts' => [], 'showLocalLoginLink' => true, 'linkExistingByEmail' => false, 'rememberMeDefault' => true, 'defaultTimezone' => $this->serverTimezone()] + LoginProtection::DEFAULTS;
+    }
+    private function serverTimezone(): string
+    {
+        $timezone = $this->config->getSystemValue('default_timezone', 'UTC');
+        return is_string($timezone) && in_array($timezone, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true) ? $timezone : 'UTC';
+    }
+    public function setDefaultTimezoneIfMissing(IUser $user): void
+    {
+        $uid = $user->getUID();
+        if ($this->config->getUserValue($uid, 'core', 'timezone', '') === '') {
+            $this->config->setUserValue($uid, 'core', 'timezone', $this->read()['defaultTimezone']);
+        }
     }
     public function isEnabled(): bool
     {
@@ -156,6 +169,13 @@ final class Configuration
         $showLocalLoginLink = ($input['showLocalLoginLink'] ?? $current['showLocalLoginLink']) === true;
         $rememberMeDefault = ($input['rememberMeDefault'] ?? $current['rememberMeDefault']) === true;
         $linkExistingByEmail = ($input['linkExistingByEmail'] ?? $current['linkExistingByEmail']) === true;
+        $defaultTimezone = trim((string)($input['defaultTimezone'] ?? $current['defaultTimezone']));
+        if ($defaultTimezone === '') {
+            $defaultTimezone = $this->serverTimezone();
+        }
+        if (!in_array($defaultTimezone, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true)) {
+            throw new ValidationException('Choose a valid time zone.');
+        }
         $hasProvisionedLinks = array_filter($this->accountLinks->all($cid), static fn (array $link): bool => !$link['blocked']) !== [];
         if ($enabled && ((!$this->hasKey() && $key === '') || ($cleanLinks === [] && !$hasProvisionedLinks && !$createAccounts && !$linkExistingByEmail))) {
             throw new ValidationException('Before enabling login, save an AppKey and an account link, or enable account creation or email linking.');
@@ -167,7 +187,7 @@ final class Configuration
         if ($budget === false) {
             throw new ValidationException('The daily budget must be between 4 and 500 API calls.');
         }
-        $data = ['enabled' => $enabled, 'cid' => $cid, 'syncRoles' => $sync, 'links' => $cleanLinks, 'roleMap' => $cleanMap, 'dailyApiBudget' => $budget, 'defaultLogin' => $defaultLogin, 'createAccounts' => $createAccounts, 'excludedAccounts' => $cleanExcluded, 'showLocalLoginLink' => $showLocalLoginLink, 'linkExistingByEmail' => $linkExistingByEmail, 'rememberMeDefault' => $rememberMeDefault] + LoginProtection::validate($input, $current);
+        $data = ['enabled' => $enabled, 'cid' => $cid, 'syncRoles' => $sync, 'links' => $cleanLinks, 'roleMap' => $cleanMap, 'dailyApiBudget' => $budget, 'defaultLogin' => $defaultLogin, 'createAccounts' => $createAccounts, 'excludedAccounts' => $cleanExcluded, 'showLocalLoginLink' => $showLocalLoginLink, 'linkExistingByEmail' => $linkExistingByEmail, 'rememberMeDefault' => $rememberMeDefault, 'defaultTimezone' => $defaultTimezone] + LoginProtection::validate($input, $current);
         // Validate everything before storing a new key. Never return it through the UI.
         if ($key !== '') {
             $this->config->setAppValue('vereinsflieger_login', 'appkey_encrypted', $this->crypto->encrypt($key));

@@ -81,6 +81,7 @@ declare(strict_types=1);
                 print_unescaped('checked');
             } ?>><?php p($l->t('Create new members on their first successful Vereinsflieger login')); ?></label>
             <p class="vf-hint"><?php p($l->t('Requires first name, last name and a valid email. Club ID and stable VF uid are saved. Existing email addresses require a manual link or explicitly enabled email migration.')); ?></p>
+            <label><?php p($l->t('Default time zone for SSO accounts')); ?><input name="defaultTimezone" maxlength="100" value="<?php p($_['settings']['defaultTimezone']); ?>" placeholder="Europe/Berlin" autocomplete="off"><small><?php p($l->t('Use an IANA time zone such as Europe/Berlin. If left empty, the server time zone is saved (UTC if unavailable). New accounts receive it immediately; existing SSO accounts receive it after their next completed login only when their own time zone is empty.')); ?></small></label>
             <label><?php p($l->t('Local login only – exclude from Vereinsflieger')); ?><select name="excludedAccounts" multiple size="6" aria-describedby="vf-excluded-hint"><?php foreach ($_['accounts'] as $uid => $name) { ?><option value="<?php p($uid); ?>" <?php if (in_array((string)$uid, $_['settings']['excludedAccounts'], true)) {
                 print_unescaped('selected');
             } ?>><?php p($name . ' (' . $uid . ')'); ?></option><?php } ?></select></label>
@@ -110,7 +111,7 @@ declare(strict_types=1);
         <section class="vf-card" id="vf-maintenance">
             <h3><?php p($l->t('Maintenance & updates')); ?></h3>
             <dl class="vf-facts">
-                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.9</dd>
+                <dt><?php p($l->t('App version')); ?></dt><dd>0.6.10-dev.1</dd>
                 <dt>Nextcloud</dt><dd>33–35 · PHP ≥ 8.3</dd>
                 <dt><?php p($l->t('Local login')); ?></dt><dd><a id="vf-local-login-url" href="<?php p($_['localLoginUrl']); ?>"><?php p($_['localLoginUrl']); ?></a></dd>
                 <dt><?php p($l->t('Remember me')); ?></dt>
